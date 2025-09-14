@@ -2,29 +2,49 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Vehicle extends Model
 {
+    use HasFactory;
+
+    // Add all fields you plan to store
     protected $fillable = [
-        'classification',
-        'plate_no',
+        'type',
         'model',
+        'plate_number',
         'fuel_type',
         'seating_capacity',
-        'vehicle_registration_date',
+        'picture',
+        'mileage',
         'status',
-        'image'
     ];
 
+    /**
+     * Accessor for picture attribute.
+     * Returns default picture if none is set.
+     */
+    public function getPictureAttribute($value)
+    {
+        return $value ?: 'images/motorpool_logo.png';
+    }
 
-    public function maintenanceRecords()
-{
-    return $this->hasMany(MaintenanceRecord::class, 'vehicle_id');
-}
-    public function travelRecords()
-{
-    return $this->hasMany(VehicleTravelRecord::class, 'vehicle_id');
-}
+    /**
+     * Relationship with TripTicket
+     */
+    public function trips()
+    {
+        return $this->hasMany(TripTicket::class, 'vehicle_id');
+    }
 
+    /**
+     * Relationship with Itinerary
+     */
+    public function itineraries()
+    {
+        return $this->hasMany(Itinerary::class, 'vehicle_id');
+    }
+
+    
 }

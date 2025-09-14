@@ -5,29 +5,50 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
 class TripTicket extends Model
 {
     use HasFactory;
-
-    // Explicitly set the table name (since it’s not plural by default)
-    protected $table = 'tbl_trip_tickets';
-
-    // Allow mass assignment for these fields
-    protected $fillable = [
-        'time',
-        'date_from',
-        'date_to',
-        'emp_name',
-        'trip_ticket_no',
-        'destination',
-        'purpose_of_travel',
-        'vehicle',
-        'plate_no',
-        'driver_name',
-        'time_departure',
-        'date_departure',
+    
+   protected $fillable = [
+        'ticket_number',
+        'itinerary_id',
+        'driver_id',
+        'vehicle_id',
+        'status',
+        'passengers',
     ];
 
-    // If you want Laravel to manage created_at and updated_at
-    public $timestamps = true;
+protected $casts = [
+    'passengers' => 'array',
+];
+
+
+    // Relationship to Driver
+    public function driver()
+    {
+        return $this->belongsTo(Driver::class);
+    }
+
+    // Relationship to Vehicle
+    public function vehicle()
+    {
+        return $this->belongsTo(Vehicle::class);
+    }
+
+    // Relationship to Travel Order
+    public function travelOrder()
+    {
+        return $this->belongsTo(TravelOrder::class);
+    }
+    public function itineraries()
+{
+    return $this->belongsToMany(Itinerary::class, 'trip_ticket_itinerary');
+}
+
+public function itinerary()
+{
+    return $this->belongsTo(Itinerary::class, 'itinerary_id');
+}
+
 }

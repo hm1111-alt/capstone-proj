@@ -9,16 +9,32 @@ class Itinerary extends Model
 {
     use HasFactory;
 
-    protected $table = 'tbl_itineraries'; // ✅ match your DB table name
-
     protected $fillable = [
-        'name',
-        'position',
-        'official_station',
-        'purpose_of_travel',
-        'date',
+        'driver_id',
+        'vehicle_id',
+        'purpose',
         'destination',
+        'date_from',
+        'date_to',
         'departure_time',
-        'means_of_transportation',
+        'arrival_time',
+        'status',
     ];
+
+public function driver()
+{
+    return $this->belongsTo(Driver::class, 'driver_id');
+}
+
+public function vehicle()
+{
+    return $this->belongsTo(Vehicle::class, 'vehicle_id');
+}
+
+public function tripTicket()
+{
+    return $this->hasOne(TripTicket::class, 'itinerary_id');
+}
+
+
 }
