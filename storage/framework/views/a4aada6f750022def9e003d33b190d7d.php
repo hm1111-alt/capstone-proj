@@ -34,4 +34,4 @@
     <td colspan="5" class="text-center text-muted">No drivers found.</td>
 </tr>
 <?php endif; ?>
-<?php /**PATH C:\Users\rogel\Herd\motor-pool\resources\views/drivers/partials/driver_table.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\acer\Herd\capstone-proj\resources\views/drivers/partials/driver_table.blade.php ENDPATH**/ ?>

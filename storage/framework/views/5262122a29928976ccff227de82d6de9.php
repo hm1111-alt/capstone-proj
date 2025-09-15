@@ -36,4 +36,4 @@
     <td colspan="5" class="text-center text-muted">No vehicles found</td>
 </tr>
 <?php endif; ?>
-<?php /**PATH C:\Users\rogel\Herd\motor-pool\resources\views/vehicles/partials/vehicle_table.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\acer\Herd\capstone-proj\resources\views/vehicles/partials/vehicle_table.blade.php ENDPATH**/ ?>

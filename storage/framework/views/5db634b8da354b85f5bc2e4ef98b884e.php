@@ -1178,4 +1178,4 @@ document.addEventListener('DOMContentLoaded', function () {
 
 </body>
 </html>
-<?php /**PATH C:\Users\rogel\Herd\motor-pool\resources\views/admin/itineraries/index.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\acer\Herd\capstone-proj\resources\views/admin/itineraries/index.blade.php ENDPATH**/ ?>

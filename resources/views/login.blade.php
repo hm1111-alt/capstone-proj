@@ -139,17 +139,23 @@
     <h2>Motor Pool Login</h2>
     
     @if ($errors->any())
-      <div class="alert alert-danger">
-        {{ $errors->first('email') }}
-      </div>
-    @endif
+  <div class="alert alert-danger">
+    <ul style="list-style:none; margin:0; padding:0;">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
+
 
     <form method="POST" action="{{ route('login') }}">
       @csrf
-      <input type="text" name="email" placeholder="Email" required />
+      <input type="text" name="login" placeholder="Email or Contact Number" required />
       <input type="password" name="password" placeholder="Password" required />
       <input type="submit" value="Sign in" />
     </form>
+
 
     <a href="{{ route('password.request') }}" class="forgot-password">Forgot Password?</a>
   </div>

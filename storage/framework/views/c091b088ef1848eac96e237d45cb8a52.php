@@ -139,18 +139,23 @@
     <h2>Motor Pool Login</h2>
     
     <?php if($errors->any()): ?>
-      <div class="alert alert-danger">
-        <?php echo e($errors->first('email')); ?>
+  <div class="alert alert-danger">
+    <ul style="list-style:none; margin:0; padding:0;">
+      <?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+        <li><?php echo e($error); ?></li>
+      <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    </ul>
+  </div>
+<?php endif; ?>
 
-      </div>
-    <?php endif; ?>
 
     <form method="POST" action="<?php echo e(route('login')); ?>">
       <?php echo csrf_field(); ?>
-      <input type="text" name="email" placeholder="Email" required />
+      <input type="text" name="login" placeholder="Email or Contact Number" required />
       <input type="password" name="password" placeholder="Password" required />
       <input type="submit" value="Sign in" />
     </form>
+
 
     <a href="<?php echo e(route('password.request')); ?>" class="forgot-password">Forgot Password?</a>
   </div>

@@ -58,4 +58,4 @@ function removeVehicleRow(vehicleId) {
 </script>
 
 
-<?php /**PATH C:\Users\rogel\Herd\motor-pool\resources\views/vehicles/partials/vehicle_row.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\acer\Herd\capstone-proj\resources\views/vehicles/partials/vehicle_row.blade.php ENDPATH**/ ?>

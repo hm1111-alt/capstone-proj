@@ -24,4 +24,4 @@
 <?php else: ?>
     <span class="disabled">Next</span>
 <?php endif; ?>
-<?php /**PATH C:\Users\rogel\Herd\motor-pool\resources\views/vehicles/partials/pagination.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\acer\Herd\capstone-proj\resources\views/vehicles/partials/pagination.blade.php ENDPATH**/ ?>

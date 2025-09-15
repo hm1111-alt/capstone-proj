@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\AuthController;
+// use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ApprovedTravelOrderController;
@@ -18,6 +18,9 @@ use App\Http\Controllers\ItineraryController;
 use App\Models\Driver;
 use App\Models\Vehicle;
 use App\Http\Controllers\ItineraryPdfController;
+use App\Http\Controllers\Auth\LoginController;
+
+
 
 Route::get('/drivers/{driver}/generate-pdf', [DriverController::class, 'generatePDF'])->name('drivers.generatePDF');
 
@@ -164,9 +167,9 @@ Route::get('/db-test', function () {
     return 'No tables found in the database.';
 });
 // routes/web.php
-Route::middleware(['auth', 'prevent-back-history'])->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-});
+// Route::middleware(['auth', 'prevent-back-history'])->group(function () {
+//     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// });
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/vehicles/create', [VehicleController::class, 'create'])->name('vehicles.create');
@@ -242,11 +245,18 @@ Route::get('/', function () {
 });
 
 // Show login form
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+// Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+// Route::post('/login', [AuthController::class, 'login']);
+
+// // Handle login POST
+// Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+
+// Show login form
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
 
 // Handle login POST
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -278,4 +288,9 @@ Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showRese
 
 Route::post('/reset-password', [ResetPasswordController::class, 'reset'])
     ->name('password.update');
+
+
+
+
+
 

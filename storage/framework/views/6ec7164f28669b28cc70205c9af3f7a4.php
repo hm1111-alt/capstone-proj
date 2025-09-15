@@ -210,4 +210,4 @@ $(document).ready(function() {
 
 });
 </script>
-<?php /**PATH C:\Users\rogel\Herd\motor-pool\resources\views/admin/itineraries/modal.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\Users\acer\Herd\capstone-proj\resources\views/admin/itineraries/modal.blade.php ENDPATH**/ ?>
