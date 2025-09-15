@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Admin Dashboard</title>
+  <title>Driver Dashboard</title>
   <style>
     * {
       box-sizing: border-box;
@@ -218,7 +218,8 @@
     <img src="<?php echo e(asset('images/motorpool2.png')); ?>" alt="Motorpool Logo" class="logo">
 
     <a href="<?php echo e(route('dashboard')); ?>" class="active">Dashboard</a>
-    <a href="#">Trips</a>
+    <a href="<?php echo e(route('driver.trips')); ?>">Trips</a>
+
     
 
     <form method="POST" action="<?php echo e(route('logout')); ?>" class="logout-form">
@@ -233,14 +234,6 @@
     </div>
 
     <div class="content">
-      <div class="card">
-        <h3>Drivers</h3>
-        <p><?php echo e($driversCount ?? 0); ?></p>
-      </div>
-      <div class="card">
-        <h3>Vehicles</h3>
-        <p><?php echo e($vehiclesCount ?? 0); ?></p>
-      </div>
       <div class="card">
         <h3>Completed</h3>
         <p><?php echo e($completedCount ?? 0); ?></p>
